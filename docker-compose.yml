@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lacasa-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lacasa
+      POSTGRES_PASSWORD: lacasa_dev_password
+      POSTGRES_DB: lacasa
+    ports:
+      - "5432:5432"
+    volumes:
+      - lacasa_pgdata:/var/lib/postgresql/data
+
+volumes:
+  lacasa_pgdata:

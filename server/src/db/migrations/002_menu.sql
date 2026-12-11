@@ -1,0 +1,20 @@
+CREATE TABLE categories (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  display_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE menu_items (
+  id SERIAL PRIMARY KEY,
+  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,
+  name VARCHAR(150) NOT NULL,
+  description TEXT NOT NULL,
+  ingredients TEXT NOT NULL,
+  price_tnd NUMERIC(10, 3) NOT NULL CHECK (price_tnd >= 0),
+  image_url TEXT,
+  is_available BOOLEAN NOT NULL DEFAULT TRUE,
+  is_popular BOOLEAN NOT NULL DEFAULT FALSE,
+  is_vegetarian BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
